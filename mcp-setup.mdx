@@ -217,6 +217,12 @@ Every list tool uses bounded pages. Ask the assistant to keep paging when you ne
 
 To find a creator by social handle, use `search` on `list_creators` for approved creators or on `list_applications` for applicants. Most tools that filter by `creator_id` also accept `creator_handle`, the creator's exact handle with or without a leading `@`.
 
+In `list_creators`, a trial goal with `kind: average_video_views` uses
+`targetViews` as the minimum average per video across the full trial.
+`progress.goalValue` is the current average, or `null` until measurements
+are available. The decision follows the trial deadline, once in-window
+validation and view readings are complete.
+
 `list_applications` defaults to `pool: "recommended"` for pending applicants.
 Explicitly request `pool: "all"` to include both Recommended and additional
 eligible applicants when your workspace has permission. This is a combined
