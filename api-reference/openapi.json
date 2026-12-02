@@ -3092,6 +3092,108 @@
         }
       }
     },
+    "/programs/{id}/coaches": {
+      "get": {
+        "tags": ["Programs"],
+        "summary": "List program coaches",
+        "operationId": "listProgramCoaches",
+        "description": "List started, unended Coach and Campaign Manager engagements for one visible program, including staff with no assigned creators. Campaign-limited keys remain limited under either scope. No monetary amounts or rates are returned. Requires the matching Launchpoint backend deploy.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          },
+          { "$ref": "#/components/parameters/ScopeParam" },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": { "type": "integer", "minimum": 1, "default": 1 }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": { "type": "integer", "minimum": 1, "maximum": 10, "default": 10 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of coach engagements. A visible program with no active engagements returns an empty page.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["data", "page", "total", "totalPages"],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["id", "name", "roleTitle", "payStructure", "nextPayStructure", "estimatedActiveCreatorUnits"],
+                        "properties": {
+                          "id": { "type": "string", "description": "Opaque coach creator ID scoped to the requesting workspace." },
+                          "name": { "type": "string", "description": "Coach display name, or Unknown creator when no name is available." },
+                          "roleTitle": { "type": "string", "enum": ["coach", "campaign_manager"] },
+                          "payStructure": { "type": "string", "enum": ["flat", "incentive", "acu"], "description": "Current pay structure type. Incentive is based on pod views." },
+                          "nextPayStructure": {
+                            "type": "object",
+                            "nullable": true,
+                            "description": "The next scheduled pay structure change, or null if none is scheduled.",
+                            "required": ["type", "startsAt"],
+                            "properties": {
+                              "type": { "type": "string", "enum": ["flat", "incentive", "acu"] },
+                              "startsAt": { "type": "string", "format": "date-time", "description": "ISO 8601 effective time." }
+                            }
+                          },
+                          "estimatedActiveCreatorUnits": {
+                            "type": "number",
+                            "minimum": 0,
+                            "nullable": true,
+                            "description": "Active creator units so far in the current pay cycle, or null outside ACU mode. May be fractional. This is an activity tally, not a payout estimate."
+                          }
+                        }
+                      }
+                    },
+                    "page": { "type": "integer", "minimum": 1 },
+                    "total": { "type": "integer", "minimum": 0 },
+                    "totalPages": { "type": "integer", "minimum": 0 }
+                  }
+                },
+                "example": {
+                  "data": [
+                    {
+                      "id": "opaque-coach-id",
+                      "name": "Avery Chen",
+                      "roleTitle": "coach",
+                      "payStructure": "flat",
+                      "nextPayStructure": null,
+                      "estimatedActiveCreatorUnits": null
+                    },
+                    {
+                      "id": "opaque-manager-id",
+                      "name": "Jordan Rivera",
+                      "roleTitle": "campaign_manager",
+                      "payStructure": "acu",
+                      "nextPayStructure": { "type": "incentive", "startsAt": "2027-01-01T00:00:00.000Z" },
+                      "estimatedActiveCreatorUnits": 7.5
+                    }
+                  ],
+                  "page": 1,
+                  "total": 2,
+                  "totalPages": 1
+                }
+              }
+            }
+          },
+          "400": { "description": "Invalid program ID, scope, or pagination" },
+          "401": { "description": "Missing or invalid API key" },
+          "403": { "description": "Public API access or requested agency scope is not available" },
+          "404": { "description": "Program does not exist or is not visible to this key" },
+          "429": { "description": "Request rate limit exceeded" }
+        }
+      }
+    },
     "/programs/{id}/relay-formats": {
       "get": {
         "tags": [

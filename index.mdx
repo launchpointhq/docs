@@ -111,6 +111,27 @@ Any route that supports `scope` defaults to `scope=company`, which returns data 
 
 A parent agency may send `scope=agency` to cover its own data plus the data of linked brands. Every other key gets a `403` for that scope.
 
+## List program coaches
+
+After the matching backend deploy, use `GET /programs/{id}/coaches` to list
+active Coaches and Campaign Managers on a visible program. The roster includes
+staff without assigned creators. Normal company and agency scope rules apply,
+and campaign-limited keys can only read their own campaign.
+
+Each entry includes a workspace-scoped coach ID, a `name` (or `Unknown creator`),
+a `roleTitle` (`coach` or `campaign_manager`), and a `payStructure` (`flat`,
+`incentive` for pod-view performance pay, or `acu`). When a change is scheduled,
+`nextPayStructure` gives its `type` and ISO 8601 `startsAt`; otherwise it is `null`.
+No monetary amounts, rates, or individual creator activity are returned.
+
+`estimatedActiveCreatorUnits` is `null` outside ACU mode. In ACU mode, the pay
+model caps each eligible pod creator's qualifying unique items at the live days
+so far in the current pay cycle, sums the capped counts, and divides by those
+live days. The result can be fractional. It is not a payout estimate.
+
+Use `page` (default 1) and `limit` (1–10, default 10) to read the roster.
+The response includes `data`, `page`, `total`, and `totalPages`.
+
 ## Creator privacy
 
 Creator email addresses are never present in API responses.

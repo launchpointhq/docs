@@ -120,6 +120,7 @@ Tool inputs use snake_case names for the REST parameters, such as `program_id` f
 | Tool | What it does |
 | --- | --- |
 | `list_programs` | Visible programs, with status and name filters. After the matching backend deploy, each program also reports `hasRelayFormats`. |
+| `list_program_coaches` | Active coaches and Campaign Managers on one visible `program_id`: name, role, current pay structure (`flat`, `incentive`, or `acu`), next scheduled structure and effective time, and estimated ACUs for the current pay cycle (`null` outside ACU mode). Takes optional `scope`, `page`, and `limit` (1–10). Returns no monetary amounts or rates. Requires the matching backend deploy. |
 | `list_relay_formats` | Relay formats for one visible `program_id`, with status, layout, clips, setup readiness, app visibility, delivered packages, verified posts, and the current revision's editor when known. Takes optional `scope`, `page`, and `limit`. Requires the matching backend deploy. |
 | `search_creatives` | Creative library search across titles, hooks, transcripts, and storyboards |
 | `list_posts` | Posts with metrics, `payment`, `confirmation`, creator, and program. Newest first by `uploadedAt`, with stable pages |
