@@ -3150,7 +3150,7 @@
                             "type": "number",
                             "minimum": 0,
                             "nullable": true,
-                            "description": "Active creator units so far in the current pay cycle, or null outside ACU mode. May be fractional. This is an activity tally, not a payout estimate."
+                            "description": "Active creator units so far in the current pay cycle, or null outside ACU mode: each eligible pod creator's qualifying unique items, capped at the live days so far, summed and divided by those live days. May be fractional. This is an activity tally, not a payout estimate."
                           }
                         }
                       }
