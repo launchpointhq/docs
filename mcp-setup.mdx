@@ -221,6 +221,16 @@ The published daily totals and added creator and post fields require the matchin
 
 To find a creator by social handle, use `search` on `list_creators` for approved creators or on `list_applications` for applicants. Most tools that filter by `creator_id` also accept `creator_handle`, the creator's exact handle with or without a leading `@`.
 
+After the matching backend deploy, use `platforms: ["twitter"]` in
+`list_posts` or `list_analytics_videos` to select X posts. In
+`list_analytics_accounts` and `get_analytics_overview`, use
+`platform: "twitter"`. For X, `views`
+count impressions, not video plays; `comments` count replies; and `shares`
+count reposts plus quotes. Check `metricsAvailable` on the post before using
+the counts. The results include tracked posts from programs the key can see,
+not the creator's whole X timeline. `list_creators` includes eligible X
+handles in `campaigns[].handles[]` with `platform: "twitter"`.
+
 `list_applications` defaults to `pool: "recommended"` for pending applicants.
 Explicitly request `pool: "all"` to include both Recommended and additional
 eligible applicants when your workspace has permission. This is a combined

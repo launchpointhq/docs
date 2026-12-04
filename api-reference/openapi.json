@@ -499,12 +499,14 @@
     },
       "PostPlatform": {
         "type": "string",
+        "description": "Tracked post platform. Use twitter for X (formerly Twitter).",
         "enum": [
           "tiktok",
           "instagram",
           "youtube",
           "facebook",
-          "snapchat"
+          "snapchat",
+          "twitter"
         ]
       },
       "AudienceDistribution": {
@@ -3354,7 +3356,7 @@
                 "$ref": "#/components/schemas/PostPlatform"
               }
             },
-            "description": "Narrow results by platforms (multiple allowed)"
+            "description": "Narrow results by platforms (multiple allowed). Use platform=twitter for tracked X posts in programs visible to the API key. For X, views count impressions (not video plays), comments count replies, and shares count reposts plus quotes. Check metricsAvailable before using the counts."
           },
           {
             "in": "query",
@@ -7850,8 +7852,14 @@
                                 },
                                 "handles": {
                                   "type": "array",
-                                  "description": "Social handles associated with the creator, plus their creator-wide linked Discord identity. A Discord entry is omitted when no account is linked or creator access is locked. A linked identity does not prove membership in this program's Discord server. Match server members by the Discord userId, not the username. Discord usernames and IDs are not included in the search filter.",
+                                  "description": "Social handles associated with the creator's visible programs, including X (platform: twitter), plus their creator-wide linked Discord identity. A Discord entry is omitted when no account is linked or creator access is locked. A linked identity does not prove membership in this program's Discord server. Match server members by the Discord userId, not the username. Discord usernames and IDs are not included in the search filter.",
                                   "example": [
+                                    {
+                                      "platform": "twitter",
+                                      "handle": "adalovelace",
+                                      "followers": 500,
+                                      "followersRecordedAt": 1788760800000
+                                    },
                                     {
                                       "platform": "discord",
                                       "handle": "ada.discord",
