@@ -123,19 +123,19 @@ Tool inputs use snake_case names for the REST parameters, such as `program_id` f
 | `list_program_coaches` | Active coaches and Campaign Managers on one visible `program_id`: name, role, current pay structure (`flat`, `incentive`, or `acu`), next scheduled structure and effective time, and estimated ACUs for the current pay cycle (`null` outside ACU mode). Takes optional `scope`, `page`, and `limit` (1–10). Returns no monetary amounts or rates. Requires the matching backend deploy. |
 | `list_relay_formats` | Relay formats for one visible `program_id`, with status, layout, clips, setup readiness, app visibility, delivered packages, verified posts, and the current revision's editor when known. Takes optional `scope`, `page`, and `limit`. Requires the matching backend deploy. |
 | `search_creatives` | Creative library search across titles, hooks, transcripts, and storyboards |
-| `list_posts` | Posts with metrics, `payment`, `confirmation`, creator, and program. Newest first by `uploadedAt`, with stable pages |
+| `list_posts` | Posts with metrics, `durationSeconds`, `payment`, `confirmation`, creator, and program (filterable by platform including `twitter` for X). Newest first by `uploadedAt`, with stable pages |
 | `list_excluded_posts` | Removed posts on visible programs, newest removal first, with who removed each one and its views then |
-| `get_post` | One post with metrics, `payment`, `confirmation`, contract, and bonus details |
+| `get_post` | One post with metrics, `durationSeconds`, `payment`, `confirmation`, contract, and bonus details |
 | `get_posts` | Up to 1,000 posts by id, one answer each. Removed posts return their exclusion record; ids the key cannot see return `payment.state: unknown` |
 | `list_post_payments` | One post's money events, oldest first: earned, billed, charged, refunded, credited, and excluded |
 | `preview_post_exclusion` | Runs the exclusion checks for one post and changes nothing: whether it can be excluded, the refusal code, the cross-posts, and the pending pay it would remove |
 | `get_post_metrics_history` | One post's daily metrics, oldest first, with the change from the day before |
 | `get_post_insights` | One post's Instagram performance and Reel watch metrics, plus the account's audience |
 | `get_post_analysis` | One post's storyboard scenes and organic and paid retention |
-| `get_analytics_overview` | Totals, platform breakdowns, top posts, and top creators. Pass `program_id`, `group_by: day`, `from_date`, and `to_date` for daily program posts, views, and CPM (published attribution and visible creator pay only). `attribution: gained` shows views gained and omits money and top posts. |
+| `get_analytics_overview` | Totals, platform and country breakdowns (`countryBreakdown`), top posts, and top creators. Pass `program_id`, `group_by: day`, `from_date`, and `to_date` for daily program posts, views, and CPM (published attribution and visible creator pay only). `attribution: gained` shows views gained and omits money and top posts. |
 | `list_analytics_videos` | One row per post with metrics. `attribution: gained` returns what each post gained in the dates |
 | `get_comment_dm_analytics` | Comment-to-DM funnel (opt-ins, first DMs sent, link clicks, unique clickers, link clicks per country) by program, creator account, post, or day |
-| `list_creators` | Visible creators with per-program join date, first post date, trial status, warm-up submission, current coach, invite reference, and Discord channel IDs for the owning workspace when creator PII is visible. Internal Campaign Manager assignments are not returned. |
+| `list_creators` | Visible creators with `country`, per-program join date, first post date, trial status, warm-up submission, current coach, invite reference, and Discord channel IDs for the owning workspace when creator PII is visible. Internal Campaign Manager assignments are not returned. |
 | `get_creator_audience` | The audience of each account a creator uses on your programs |
 | `list_creator_feed` | A creator's public posts, newest first: stored feed reads plus campaign posts, with counts, the platform's paid-partnership label, and the campaign program |
 | `list_applications` | Creator applications to Canvas programs, with pending, approved, or rejected status and the invite reference (`externalRef`) |

@@ -499,12 +499,14 @@
     },
       "PostPlatform": {
         "type": "string",
+        "description": "Social platform slug. Use `twitter` for X.",
         "enum": [
           "tiktok",
           "instagram",
           "youtube",
           "facebook",
-          "snapchat"
+          "snapchat",
+          "twitter"
         ]
       },
       "AudienceDistribution": {
@@ -2734,7 +2736,8 @@
                 "instagram",
                 "youtube",
                 "facebook",
-                "snapchat"
+                "snapchat",
+                "twitter"
               ]
             }
           },
@@ -2800,7 +2803,8 @@
                               "instagram",
                               "youtube",
                               "facebook",
-                              "snapchat"
+                              "snapchat",
+                              "twitter"
                             ]
                           },
                           "handle": {
@@ -3445,6 +3449,11 @@
                           "platform": {
                             "$ref": "#/components/schemas/PostPlatform"
                           },
+                          "durationSeconds": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Video duration in seconds when stored, or null when unavailable or for non-video posts."
+                          },
                           "url": {
                             "type": "string",
                             "description": "Direct URL for this platform post; an empty string means no URL is stored"
@@ -3596,6 +3605,11 @@
                         },
                         "platform": {
                           "type": "string"
+                        },
+                        "durationSeconds": {
+                          "type": "number",
+                          "nullable": true,
+                          "description": "Video duration in seconds when stored, or null when unavailable or for non-video posts."
                         },
                         "url": {
                           "type": "string"
@@ -5916,7 +5930,7 @@
           "Analytics"
         ],
         "summary": "View analytics overview",
-        "description": "Get analytics with filtering support.\n\nLike the /overall page in the web app, this endpoint returns:\n- Summary metrics\n- Top performing posts\n- Top performing creators\n- Platform breakdown\n\nWhen `fromDate` and/or `toDate` are provided, `summary` follows the same\nactivity attribution model as the dashboard Performance Overview chart:\n- daily deltas from post `daily` stats\n- first-stat totals attributed back to the upload date\n- posts without daily stats attributed to their upload date\n\n`snapshotSummary`, `topPosts`, `topCreators`, and `platformBreakdown`\nstay as upload-date snapshot views, matching the `/overall` page tables.\n\nAgency accounts can pass `scope=agency` to calculate the overview across\nthe parent agency and every subaccount.\n\nUse `attribution=gained` to get the numbers on the dashboard Performance chart. A day is a New York calendar day. The current day is partial, and a late first read of a post changes an earlier day. Metrics history uses UTC days, so its `viewsDelta` sum can differ.",
+        "description": "Get analytics with filtering support.\n\nLike the /overall page in the web app, this endpoint returns:\n- Summary metrics\n- Top performing posts\n- Top performing creators\n- Platform breakdown\n- Country breakdown\n\nWhen `fromDate` and/or `toDate` are provided, `summary` follows the same\nactivity attribution model as the dashboard Performance Overview chart:\n- daily deltas from post `daily` stats\n- first-stat totals attributed back to the upload date\n- posts without daily stats attributed to their upload date\n\n`snapshotSummary`, `topPosts`, `topCreators`, `platformBreakdown`, and `countryBreakdown`\nstay as upload-date snapshot views, matching the `/overall` page tables.\n\nAgency accounts can pass `scope=agency` to calculate the overview across\nthe parent agency and every subaccount.\n\nUse `attribution=gained` to get the numbers on the dashboard Performance chart. A day is a New York calendar day. The current day is partial, and a late first read of a post changes an earlier day. Metrics history uses UTC days, so its `viewsDelta` sum can differ.",
         "parameters": [
           {
             "$ref": "#/components/parameters/ScopeParam"
@@ -6108,6 +6122,10 @@
                         "platformBreakdown": {
                           "type": "object",
                           "description": "Snapshot metrics by platform for posts uploaded in the selected range"
+                        },
+                        "countryBreakdown": {
+                          "type": "object",
+                          "description": "Metrics grouped by creator country (ISO 3166-1 alpha-2 code, or `unknown` when unplaced). Each entry has `creators`, `posts`, `views`, `likes`, `comments`, `shares`, and `bookmarks`; published attribution also includes `earnings` and `cpm` when creator pay is visible."
                         },
                         "daily": {
                           "type": "array",
@@ -7787,6 +7805,11 @@
                             "type": "string",
                             "nullable": true,
                             "description": "Creator phone number. `null` when no number is on file, and `null` for every creator while creator access is locked (wallet balance under the minimum)."
+                          },
+                          "country": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "ISO 3166-1 alpha-2 country code from the creator's stored address or phone, or null when unplaced."
                           },
                           "profileImageUrl": {
                             "type": "string",
