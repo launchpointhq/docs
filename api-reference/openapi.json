@@ -1035,6 +1035,40 @@
           }
         }
       },
+      "MediaReadItem": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/MediaReviewItem"
+          },
+          {
+            "type": "object",
+            "required": [
+              "brief"
+            ],
+            "properties": {
+              "brief": {
+                "type": "object",
+                "nullable": true,
+                "description": "The media's assigned format brief. Null when it is missing or hidden from this program's briefs.",
+                "required": [
+                  "id",
+                  "title"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "title": {
+                    "type": "string",
+                    "description": "The brief's current title. Empty when no title is set."
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
       "MediaReviewItem": {
         "type": "object",
         "required": [
@@ -9848,7 +9882,7 @@
                     "data": {
                       "type": "array",
                       "items": {
-                        "$ref": "#/components/schemas/MediaReviewItem"
+                        "$ref": "#/components/schemas/MediaReadItem"
                       }
                     },
                     "page": {
@@ -9911,7 +9945,7 @@
                   ],
                   "properties": {
                     "data": {
-                      "$ref": "#/components/schemas/MediaReviewItem"
+                      "$ref": "#/components/schemas/MediaReadItem"
                     }
                   }
                 }
