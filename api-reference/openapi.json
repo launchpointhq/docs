@@ -3130,6 +3130,147 @@
         }
       }
     },
+    "/programs/{id}/ads": {
+      "get": {
+        "tags": ["Programs"],
+        "summary": "List program ads",
+        "operationId": "listProgramAds",
+        "description": "List the videos of one visible program that run as paid ads, newest approval first. Each video has its platform ads, its ad spend, and the conversions the ad platforms report.\n\nAll amounts and counts are all-time totals for the video, not for each ad. To get daily numbers, save the totals each day and subtract.\n\nA conversion count is `null` when no ad platform reported one. That means no data, not a confirmed zero.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          },
+          { "$ref": "#/components/parameters/ScopeParam" },
+          {
+            "in": "query",
+            "name": "mediaId",
+            "description": "Return only this video.",
+            "schema": { "type": "string", "format": "uuid" }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": { "type": "integer", "minimum": 1, "default": 1 }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": { "type": "integer", "minimum": 1, "maximum": 100, "default": 25 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of videos that run as ads. A visible program with no ads returns an empty page.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["data", "page", "total", "totalPages"],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["mediaId", "creatorId", "approvedAt", "ads", "spend", "conversions", "creatorEarnedCents"],
+                        "properties": {
+                          "mediaId": { "type": "string", "format": "uuid" },
+                          "creatorId": { "type": "string", "description": "Opaque creator ID returned by the public API." },
+                          "approvedAt": { "type": "integer", "nullable": true, "description": "Approval time in epoch milliseconds." },
+                          "ads": {
+                            "type": "array",
+                            "description": "The ads made from this video. Every ID is the ad platform's own ID.",
+                            "items": {
+                              "type": "object",
+                              "required": ["platform", "adId", "adSetId", "campaignId", "status", "deliveryState", "createdAt"],
+                              "properties": {
+                                "platform": { "type": "string", "enum": ["meta", "tiktok", "snapchat", "google"] },
+                                "adId": { "type": "string" },
+                                "adSetId": { "type": "string", "nullable": true },
+                                "campaignId": { "type": "string", "nullable": true },
+                                "status": { "type": "string", "description": "Launchpoint's status of the ad, such as `published` or `ended`." },
+                                "deliveryState": { "type": "string", "nullable": true, "description": "What the ad platform reports, such as `running`, `paused`, or `finished`." },
+                                "createdAt": { "type": "integer", "nullable": true, "description": "Epoch milliseconds." }
+                              }
+                            }
+                          },
+                          "spend": {
+                            "type": "object",
+                            "required": ["currency", "spendCents", "impressions", "clicks", "firstSpendDate", "lastSpendDate"],
+                            "properties": {
+                              "currency": { "type": "string", "nullable": true, "description": "Ad account currency, or null when it is unknown or the ads spend in more than one currency." },
+                              "spendCents": { "type": "integer" },
+                              "impressions": { "type": "integer" },
+                              "clicks": { "type": "integer" },
+                              "firstSpendDate": { "type": "string", "format": "date", "nullable": true, "description": "First day with spend or impressions." },
+                              "lastSpendDate": { "type": "string", "format": "date", "nullable": true, "description": "Last day with spend or impressions." }
+                            }
+                          },
+                          "conversions": {
+                            "type": "object",
+                            "description": "Counts the ad platforms report. Each is null when no platform reported one.",
+                            "required": ["leads", "registrations", "installs"],
+                            "properties": {
+                              "leads": { "type": "integer", "nullable": true },
+                              "registrations": { "type": "integer", "nullable": true, "description": "Completed registrations. Only Meta reports them." },
+                              "installs": { "type": "integer", "nullable": true, "description": "App installs." }
+                            }
+                          },
+                          "creatorEarnedCents": { "type": "integer", "nullable": true, "description": "The creator's share of the ad spend so far, or null when this key cannot view creator pay." }
+                        }
+                      }
+                    },
+                    "page": { "type": "integer", "minimum": 1 },
+                    "total": { "type": "integer", "minimum": 0 },
+                    "totalPages": { "type": "integer", "minimum": 0 }
+                  }
+                },
+                "example": {
+                  "data": [
+                    {
+                      "mediaId": "00000000-0000-4000-8000-000000000001",
+                      "creatorId": "opaque-creator-id",
+                      "approvedAt": 1796083200000,
+                      "ads": [
+                        {
+                          "platform": "meta",
+                          "adId": "120000000000000001",
+                          "adSetId": "120000000000000002",
+                          "campaignId": "120000000000000003",
+                          "status": "published",
+                          "deliveryState": "running",
+                          "createdAt": 1796169600000
+                        }
+                      ],
+                      "spend": {
+                        "currency": "USD",
+                        "spendCents": 125000,
+                        "impressions": 98000,
+                        "clicks": 1400,
+                        "firstSpendDate": "2026-12-02",
+                        "lastSpendDate": "2026-12-22"
+                      },
+                      "conversions": { "leads": null, "registrations": 42, "installs": 65 },
+                      "creatorEarnedCents": 6250
+                    }
+                  ],
+                  "page": 1,
+                  "total": 1,
+                  "totalPages": 1
+                }
+              }
+            }
+          },
+          "400": { "description": "Invalid program ID, media ID, scope, or pagination" },
+          "401": { "description": "Missing or invalid API key" },
+          "403": { "description": "Public API access or requested agency scope is not available" },
+          "404": { "description": "Program does not exist or is not visible to this key" },
+          "429": { "description": "Request rate limit exceeded" }
+        }
+      }
+    },
     "/programs/{id}/coaches": {
       "get": {
         "tags": ["Programs"],
