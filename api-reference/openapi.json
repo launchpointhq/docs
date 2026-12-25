@@ -11019,7 +11019,7 @@
           "Programs"
         ],
         "summary": "Change a creator's pay",
-        "description": "Set pay for one creator on a Canvas program using either an existing `payscaleId` (`null` for Default) or a direct `pay` amount/config — no step or named pay entry needs to be created first.\n\nSending only pay (`move: \"assign\"`, the default) changes ONLY pay and leaves the creator's group, trial, Discord, and coach untouched, while returning `suggestions` when another group on the program already uses that amount. Pass `targetStepId` and `ticks` (or `move: \"graduate\"`) to also accept suggested group, trial, Discord, or coach changes. Call `POST /programs/{id}/creators/{creatorId}/pay-structure/preview` first and pass its `planState` to guard against concurrent edits.\n\nOnly videos submitted after the change use the new pay unless `applyToPastVideos` is true. A creator who signed the program contract is asked to sign again only when their effective pay actually changes. `applyToPastVideos` starts a background re-price run that cannot be cancelled and cannot be combined with `move: \"graduate\"`.",
+        "description": "Set pay for one creator on a Canvas program using either an existing `payscaleId` (`null` for Default) or a direct `pay` amount/config — no step or named pay entry needs to be created first.\n\nSending only pay (`move: \"assign\"`, the default) changes ONLY pay and leaves the creator's group, trial, Discord, and coach untouched, while returning `suggestions` when another group on the program already uses that amount. Pass `targetStepId` and `ticks` (or `move: \"graduate\"`) to also accept suggested group, trial, Discord, or coach changes. Call `POST /programs/{id}/creators/{creatorId}/pay-structure/preview` first and pass its `planState` to guard against concurrent edits.\n\nOnly videos submitted after the change use the new pay unless `applyToPastVideos` is true. A creator who signed the program contract is asked to sign again only when their effective pay actually changes. `applyToPastVideos` starts a background re-price run that cannot be cancelled and cannot be combined with `move: \"graduate\"` or direct `pay`.",
         "parameters": [
           {
             "$ref": "#/components/parameters/ScopeParam"
@@ -11071,7 +11071,7 @@
                   "applyToPastVideos": {
                     "type": "boolean",
                     "default": false,
-                    "description": "Also re-price the creator's submitted, unpaid videos. Cannot be combined with `graduate`."
+                    "description": "Also re-price the creator's submitted, unpaid videos. Cannot be combined with `graduate` or direct `pay`."
                   },
                   "targetStepId": {
                     "type": "string",
@@ -11838,7 +11838,7 @@
                   "applyToPastVideos": {
                     "type": "boolean",
                     "default": false,
-                    "description": "Also re-price every unpaid video the creator submitted on the program, in a background run that cannot be cancelled. The run can add money to the creator's wallet, and that money is not taken back."
+                    "description": "Also re-price every unpaid video the creator submitted on the program, in a background run that cannot be cancelled. The run can add money to the creator's wallet, and that money is not taken back. Cannot be combined with direct `pay`."
                   },
                   "trialEndsAt": {
                     "type": "string",
@@ -12245,7 +12245,7 @@
                   "applyToPastVideos": {
                     "type": "boolean",
                     "default": false,
-                    "description": "Also re-price the creator's submitted, unpaid videos. Cannot be combined with `graduate`."
+                    "description": "Also re-price the creator's submitted, unpaid videos. Cannot be combined with `graduate` or direct `pay`."
                   },
                   "targetStepId": {
                     "type": "string",
