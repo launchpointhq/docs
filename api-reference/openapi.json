@@ -101,402 +101,402 @@
       }
     },
     "schemas": {
-    "ProgramRelayFormat": {
-      "type": "object",
-      "required": [
-        "id",
-        "briefId",
-        "name",
-        "status",
-        "shownInApp",
-        "setupComplete",
-        "setupIssues",
-        "deliveredPackageCount",
-        "verifiedPostCount",
-        "lastEditedAt",
-        "lastEditedBy",
-        "layout",
-        "included"
-      ],
-      "properties": {
-        "id": {
-          "type": "string",
-          "format": "uuid"
-        },
-        "briefId": {
-          "type": "string",
-          "format": "uuid",
-          "nullable": true
-        },
-        "name": {
-          "type": "string",
-          "nullable": true
-        },
-        "status": {
-          "type": "string",
-          "enum": [
-            "active",
-            "archived"
-          ]
-        },
-        "shownInApp": {
-          "type": "boolean",
-          "description": "Active and not hidden. This does not guarantee that any particular creator can see it."
-        },
-        "setupComplete": {
-          "type": "boolean",
-          "nullable": true,
-          "description": "Null for archived formats or formats without a current revision."
-        },
-        "setupIssues": {
-          "type": "array",
-          "items": {
+      "ProgramRelayFormat": {
+        "type": "object",
+        "required": [
+          "id",
+          "briefId",
+          "name",
+          "status",
+          "shownInApp",
+          "setupComplete",
+          "setupIssues",
+          "deliveredPackageCount",
+          "verifiedPostCount",
+          "lastEditedAt",
+          "lastEditedBy",
+          "layout",
+          "included"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "briefId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
             "type": "string",
             "enum": [
-              "no_clips",
-              "no_reference_video",
-              "no_package_limit",
-              "auto_edit_without_recipe",
-              "workflow_clip_without_workflow",
-              "workflow_clip_names_removed_workflow",
-              "workflow_clip_names_unfinished_workflow",
-              "unlinked"
+              "active",
+              "archived"
             ]
           },
-          "nullable": true
-        },
-        "deliveredPackageCount": {
-          "type": "integer",
-          "minimum": 0,
-          "description": "Delivered Relay packages across all revisions. Deal recordings do not count."
-        },
-        "verifiedPostCount": {
-          "type": "integer",
-          "minimum": 0,
-          "description": "Verified post records across all revisions. This does not confirm the posts are still live."
-        },
-        "lastEditedAt": {
-          "type": "integer",
-          "format": "int64",
-          "nullable": true,
-          "description": "Current revision save time in Unix milliseconds. Archive and visibility changes are not revision edits."
-        },
-        "lastEditedBy": {
-          "type": "object",
-          "required": [
-            "id",
-            "type",
-            "name"
-          ],
-          "properties": {
-            "id": {
-              "type": "string",
-              "description": "Opaque actor ID scoped to the requesting workspace."
-            },
-            "type": {
+          "shownInApp": {
+            "type": "boolean",
+            "description": "Active and not hidden. This does not guarantee that any particular creator can see it."
+          },
+          "setupComplete": {
+            "type": "boolean",
+            "nullable": true,
+            "description": "Null for archived formats or formats without a current revision."
+          },
+          "setupIssues": {
+            "type": "array",
+            "items": {
               "type": "string",
               "enum": [
-                "person",
-                "api_key",
-                "system"
+                "no_clips",
+                "no_reference_video",
+                "no_package_limit",
+                "auto_edit_without_recipe",
+                "workflow_clip_without_workflow",
+                "workflow_clip_names_removed_workflow",
+                "workflow_clip_names_unfinished_workflow",
+                "unlinked"
               ]
             },
-            "name": {
-              "type": "string",
-              "nullable": true,
-              "description": "Name only if known in the requesting workspace."
-            }
+            "nullable": true
           },
-          "nullable": true,
-          "description": "Actor that saved the current revision, if recorded."
-        },
-        "layout": {
-          "type": "object",
-          "required": [
-            "editingMode",
-            "autoEdit"
-          ],
-          "properties": {
-            "editingMode": {
-              "type": "string",
-              "enum": [
-                "human",
-                "auto",
-                null
-              ],
-              "nullable": true
-            },
-            "autoEdit": {
-              "type": "object",
-              "required": [
-                "canvas",
-                "blocks",
-                "layers",
-                "captions"
-              ],
-              "properties": {
-                "canvas": {
-                  "type": "object",
-                  "required": [
-                    "width",
-                    "height",
-                    "fps"
-                  ],
-                  "properties": {
-                    "width": {
-                      "type": "integer"
-                    },
-                    "height": {
-                      "type": "integer"
-                    },
-                    "fps": {
-                      "type": "integer"
-                    }
-                  }
-                },
-                "blocks": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "required": [
-                      "key",
-                      "source",
-                      "muted",
-                      "maxSeconds"
-                    ],
-                    "properties": {
-                      "key": {
-                        "type": "string"
-                      },
-                      "source": {
-                        "oneOf": [
-                          {
-                            "type": "object",
-                            "required": [
-                              "kind",
-                              "clip"
-                            ],
-                            "properties": {
-                              "kind": {
-                                "type": "string",
-                                "enum": [
-                                  "clip"
-                                ]
-                              },
-                              "clip": {
-                                "type": "integer",
-                                "minimum": 0
-                              }
-                            }
-                          },
-                          {
-                            "type": "object",
-                            "required": [
-                              "kind",
-                              "clip",
-                              "step"
-                            ],
-                            "properties": {
-                              "kind": {
-                                "type": "string",
-                                "enum": [
-                                  "step"
-                                ]
-                              },
-                              "clip": {
-                                "type": "integer",
-                                "minimum": 0
-                              },
-                              "step": {
-                                "type": "integer",
-                                "minimum": 0
-                              }
-                            }
-                          },
-                          {
-                            "type": "object",
-                            "required": [
-                              "kind"
-                            ],
-                            "properties": {
-                              "kind": {
-                                "type": "string",
-                                "enum": [
-                                  "asset"
-                                ]
-                              }
-                            }
-                          }
-                        ]
-                      },
-                      "muted": {
-                        "type": "boolean"
-                      },
-                      "maxSeconds": {
-                        "type": "number",
-                        "nullable": true
-                      }
-                    }
-                  }
-                },
-                "layers": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "required": [
-                      "kind",
-                      "box",
-                      "fromKey",
-                      "toKey",
-                      "startSeconds",
-                      "durationSeconds"
-                    ],
-                    "properties": {
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "asset",
-                          "card"
-                        ]
-                      },
-                      "box": {
-                        "type": "object",
-                        "required": [
-                          "x",
-                          "y",
-                          "w",
-                          "h"
-                        ],
-                        "properties": {
-                          "x": {
-                            "type": "number"
-                          },
-                          "y": {
-                            "type": "number"
-                          },
-                          "w": {
-                            "type": "number"
-                          },
-                          "h": {
-                            "type": "number"
-                          }
-                        }
-                      },
-                      "fromKey": {
-                        "type": "string"
-                      },
-                      "toKey": {
-                        "type": "string"
-                      },
-                      "startSeconds": {
-                        "type": "number"
-                      },
-                      "durationSeconds": {
-                        "type": "number",
-                        "nullable": true
-                      }
-                    }
-                  }
-                },
-                "captions": {
-                  "type": "boolean"
-                }
+          "deliveredPackageCount": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Delivered Relay packages across all revisions. Deal recordings do not count."
+          },
+          "verifiedPostCount": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Verified post records across all revisions. This does not confirm the posts are still live."
+          },
+          "lastEditedAt": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true,
+            "description": "Current revision save time in Unix milliseconds. Archive and visibility changes are not revision edits."
+          },
+          "lastEditedBy": {
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "name"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Opaque actor ID scoped to the requesting workspace."
               },
-              "nullable": true
-            }
-          }
-        },
-        "included": {
-          "type": "object",
-          "required": [
-            "clips",
-            "exampleVideoUrls"
-          ],
-          "properties": {
-            "clips": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "required": [
-                  "position",
-                  "inputKind",
-                  "captureMethod",
-                  "backgroundMode",
-                  "script",
-                  "directions",
-                  "introScript",
-                  "introDirections",
-                  "minAssetCount",
-                  "workflowCount",
-                  "demoStepCount"
-                ],
-                "properties": {
-                  "position": {
-                    "type": "integer",
-                    "minimum": 0
-                  },
-                  "inputKind": {
-                    "type": "string",
-                    "enum": [
-                      "image",
-                      "video"
-                    ]
-                  },
-                  "captureMethod": {
-                    "type": "string",
-                    "enum": [
-                      "record",
-                      "upload",
-                      "workflow_demo"
-                    ]
-                  },
-                  "backgroundMode": {
-                    "type": "string",
-                    "enum": [
-                      "greenscreen",
-                      "voiceover",
-                      null
-                    ],
-                    "nullable": true
-                  },
-                  "script": {
-                    "type": "string"
-                  },
-                  "directions": {
-                    "type": "string"
-                  },
-                  "introScript": {
-                    "type": "string"
-                  },
-                  "introDirections": {
-                    "type": "string"
-                  },
-                  "minAssetCount": {
-                    "type": "integer",
-                    "minimum": 1
-                  },
-                  "workflowCount": {
-                    "type": "integer",
-                    "minimum": 0
-                  },
-                  "demoStepCount": {
-                    "type": "integer",
-                    "minimum": 0
-                  }
-                }
+              "type": {
+                "type": "string",
+                "enum": [
+                  "person",
+                  "api_key",
+                  "system"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "nullable": true,
+                "description": "Name only if known in the requesting workspace."
               }
             },
-            "exampleVideoUrls": {
-              "type": "array",
-              "items": {
+            "nullable": true,
+            "description": "Actor that saved the current revision, if recorded."
+          },
+          "layout": {
+            "type": "object",
+            "required": [
+              "editingMode",
+              "autoEdit"
+            ],
+            "properties": {
+              "editingMode": {
                 "type": "string",
-                "format": "uri"
+                "enum": [
+                  "human",
+                  "auto",
+                  null
+                ],
+                "nullable": true
+              },
+              "autoEdit": {
+                "type": "object",
+                "required": [
+                  "canvas",
+                  "blocks",
+                  "layers",
+                  "captions"
+                ],
+                "properties": {
+                  "canvas": {
+                    "type": "object",
+                    "required": [
+                      "width",
+                      "height",
+                      "fps"
+                    ],
+                    "properties": {
+                      "width": {
+                        "type": "integer"
+                      },
+                      "height": {
+                        "type": "integer"
+                      },
+                      "fps": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "blocks": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "key",
+                        "source",
+                        "muted",
+                        "maxSeconds"
+                      ],
+                      "properties": {
+                        "key": {
+                          "type": "string"
+                        },
+                        "source": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "required": [
+                                "kind",
+                                "clip"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "enum": [
+                                    "clip"
+                                  ]
+                                },
+                                "clip": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                }
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "required": [
+                                "kind",
+                                "clip",
+                                "step"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "enum": [
+                                    "step"
+                                  ]
+                                },
+                                "clip": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                },
+                                "step": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                }
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "required": [
+                                "kind"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "enum": [
+                                    "asset"
+                                  ]
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "muted": {
+                          "type": "boolean"
+                        },
+                        "maxSeconds": {
+                          "type": "number",
+                          "nullable": true
+                        }
+                      }
+                    }
+                  },
+                  "layers": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "kind",
+                        "box",
+                        "fromKey",
+                        "toKey",
+                        "startSeconds",
+                        "durationSeconds"
+                      ],
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "asset",
+                            "card"
+                          ]
+                        },
+                        "box": {
+                          "type": "object",
+                          "required": [
+                            "x",
+                            "y",
+                            "w",
+                            "h"
+                          ],
+                          "properties": {
+                            "x": {
+                              "type": "number"
+                            },
+                            "y": {
+                              "type": "number"
+                            },
+                            "w": {
+                              "type": "number"
+                            },
+                            "h": {
+                              "type": "number"
+                            }
+                          }
+                        },
+                        "fromKey": {
+                          "type": "string"
+                        },
+                        "toKey": {
+                          "type": "string"
+                        },
+                        "startSeconds": {
+                          "type": "number"
+                        },
+                        "durationSeconds": {
+                          "type": "number",
+                          "nullable": true
+                        }
+                      }
+                    }
+                  },
+                  "captions": {
+                    "type": "boolean"
+                  }
+                },
+                "nullable": true
+              }
+            }
+          },
+          "included": {
+            "type": "object",
+            "required": [
+              "clips",
+              "exampleVideoUrls"
+            ],
+            "properties": {
+              "clips": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "position",
+                    "inputKind",
+                    "captureMethod",
+                    "backgroundMode",
+                    "script",
+                    "directions",
+                    "introScript",
+                    "introDirections",
+                    "minAssetCount",
+                    "workflowCount",
+                    "demoStepCount"
+                  ],
+                  "properties": {
+                    "position": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "inputKind": {
+                      "type": "string",
+                      "enum": [
+                        "image",
+                        "video"
+                      ]
+                    },
+                    "captureMethod": {
+                      "type": "string",
+                      "enum": [
+                        "record",
+                        "upload",
+                        "workflow_demo"
+                      ]
+                    },
+                    "backgroundMode": {
+                      "type": "string",
+                      "enum": [
+                        "greenscreen",
+                        "voiceover",
+                        null
+                      ],
+                      "nullable": true
+                    },
+                    "script": {
+                      "type": "string"
+                    },
+                    "directions": {
+                      "type": "string"
+                    },
+                    "introScript": {
+                      "type": "string"
+                    },
+                    "introDirections": {
+                      "type": "string"
+                    },
+                    "minAssetCount": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "workflowCount": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "demoStepCount": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                }
+              },
+              "exampleVideoUrls": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                }
               }
             }
           }
         }
-      }
-    },
+      },
       "PostPlatform": {
         "type": "string",
         "description": "Social platform slug. Use `twitter` for X.",
@@ -1761,6 +1761,193 @@
           "promotedAt": null,
           "checkedAt": 1794573418873,
           "cancelledAt": null
+        }
+      },
+      "DirectCreatorPayInput": {
+        "type": "object",
+        "description": "Concise or full direct pay amount/config for one creator or invite without creating a step or named pay entry first. Trials belong to groups only, so trialCutoff is never stored on direct pay.",
+        "properties": {
+          "payoutType": {
+            "type": "string",
+            "enum": [
+              "flat_fee",
+              "cpm",
+              "view_bonus"
+            ],
+            "description": "Inferred automatically when omitted (amountCents/monthlyInput/consistency -> flat_fee, cpmCents -> cpm, tiers -> view_bonus)."
+          },
+          "platformPayoutMode": {
+            "type": "string",
+            "enum": [
+              "highest_platform",
+              "per_post"
+            ]
+          },
+          "amountCents": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Flat fee per qualifying video/post in cents."
+          },
+          "cpmCents": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "CPM rate in cents per 1,000 views."
+          },
+          "minViews": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "maxViews": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "flatFeeCents": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "flatFee": {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              },
+              "flatFeeCents": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minViews": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "tiers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "views",
+                "bonusCents"
+              ],
+              "properties": {
+                "views": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "bonusCents": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "monthlyInput": {
+            "type": "object",
+            "required": [
+              "budgetCents"
+            ],
+            "properties": {
+              "budgetCents": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "postsPerMonth": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "videosPerMonth": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "viewTrackingDays": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "perCreatorCap": {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              },
+              "capCents": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "periodDays": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "perPlatform": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "DealSuggestion": {
+        "type": "object",
+        "required": [
+          "groupId",
+          "groupName",
+          "ticks",
+          "rulesChanged",
+          "goalChanged",
+          "removalChanged"
+        ],
+        "description": "A live group (step) on the program that already matches the requested pay amount, and the companion changes joining it would make.",
+        "properties": {
+          "groupId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "groupName": {
+            "type": "string"
+          },
+          "ticks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "tick",
+                "defaultChecked",
+                "isPayCut"
+              ],
+              "properties": {
+                "tick": {
+                  "type": "string",
+                  "enum": [
+                    "pay",
+                    "discord",
+                    "join",
+                    "coach"
+                  ]
+                },
+                "defaultChecked": {
+                  "type": "boolean"
+                },
+                "isPayCut": {
+                  "type": "boolean",
+                  "description": "True only on a `pay` tick when adopting the group's pay would cut pay."
+                }
+              }
+            },
+            "description": "Companion checkboxes offered alongside the edit."
+          },
+          "rulesChanged": {
+            "type": "boolean",
+            "description": "True when joining changes coach, removal, or trial promote rules."
+          },
+          "goalChanged": {
+            "type": "boolean",
+            "description": "True when joining starts or ends a trial promote goal."
+          },
+          "removalChanged": {
+            "type": "boolean",
+            "description": "True when joining changes no-post removal rules."
+          }
         }
       }
     }
@@ -3132,7 +3319,9 @@
     },
     "/programs/{id}/ads": {
       "get": {
-        "tags": ["Programs"],
+        "tags": [
+          "Programs"
+        ],
         "summary": "List program ads",
         "operationId": "listProgramAds",
         "description": "List the videos of one visible program that run as paid ads, newest approval first. Each video has its platform ads, its ad spend, and the conversions the ad platforms report.\n\nAll amounts and counts are all-time totals for the video, not for each ad. To get daily numbers, save the totals each day and subtract.\n\nA conversion count is `null` when no ad platform reported one. That means no data, not a confirmed zero.",
@@ -3141,24 +3330,41 @@
             "in": "path",
             "name": "id",
             "required": true,
-            "schema": { "type": "string", "format": "uuid" }
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
           },
-          { "$ref": "#/components/parameters/ScopeParam" },
+          {
+            "$ref": "#/components/parameters/ScopeParam"
+          },
           {
             "in": "query",
             "name": "mediaId",
             "description": "Return only this video.",
-            "schema": { "type": "string", "format": "uuid" }
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
           },
           {
             "in": "query",
             "name": "page",
-            "schema": { "type": "integer", "minimum": 1, "default": 1 }
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
           },
           {
             "in": "query",
             "name": "limit",
-            "schema": { "type": "integer", "minimum": 1, "maximum": 100, "default": 25 }
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25
+            }
           }
         ],
         "responses": {
@@ -3168,63 +3374,176 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "required": ["data", "page", "total", "totalPages"],
+                  "required": [
+                    "data",
+                    "page",
+                    "total",
+                    "totalPages"
+                  ],
                   "properties": {
                     "data": {
                       "type": "array",
                       "items": {
                         "type": "object",
-                        "required": ["mediaId", "creatorId", "approvedAt", "ads", "spend", "conversions", "creatorEarnedCents"],
+                        "required": [
+                          "mediaId",
+                          "creatorId",
+                          "approvedAt",
+                          "ads",
+                          "spend",
+                          "conversions",
+                          "creatorEarnedCents"
+                        ],
                         "properties": {
-                          "mediaId": { "type": "string", "format": "uuid" },
-                          "creatorId": { "type": "string", "description": "Opaque creator ID returned by the public API." },
-                          "approvedAt": { "type": "integer", "nullable": true, "description": "Approval time in epoch milliseconds." },
+                          "mediaId": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "creatorId": {
+                            "type": "string",
+                            "description": "Opaque creator ID returned by the public API."
+                          },
+                          "approvedAt": {
+                            "type": "integer",
+                            "nullable": true,
+                            "description": "Approval time in epoch milliseconds."
+                          },
                           "ads": {
                             "type": "array",
                             "description": "The ads made from this video. Every ID is the ad platform's own ID.",
                             "items": {
                               "type": "object",
-                              "required": ["platform", "adId", "adSetId", "campaignId", "status", "deliveryState", "createdAt"],
+                              "required": [
+                                "platform",
+                                "adId",
+                                "adSetId",
+                                "campaignId",
+                                "status",
+                                "deliveryState",
+                                "createdAt"
+                              ],
                               "properties": {
-                                "platform": { "type": "string", "enum": ["meta", "tiktok", "snapchat", "google"] },
-                                "adId": { "type": "string" },
-                                "adSetId": { "type": "string", "nullable": true },
-                                "campaignId": { "type": "string", "nullable": true },
-                                "status": { "type": "string", "description": "Launchpoint's status of the ad, such as `published` or `ended`." },
-                                "deliveryState": { "type": "string", "nullable": true, "description": "What the ad platform reports, such as `running`, `paused`, or `finished`." },
-                                "createdAt": { "type": "integer", "nullable": true, "description": "Epoch milliseconds." }
+                                "platform": {
+                                  "type": "string",
+                                  "enum": [
+                                    "meta",
+                                    "tiktok",
+                                    "snapchat",
+                                    "google"
+                                  ]
+                                },
+                                "adId": {
+                                  "type": "string"
+                                },
+                                "adSetId": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "campaignId": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "description": "Launchpoint's status of the ad, such as `published` or `ended`."
+                                },
+                                "deliveryState": {
+                                  "type": "string",
+                                  "nullable": true,
+                                  "description": "What the ad platform reports, such as `running`, `paused`, or `finished`."
+                                },
+                                "createdAt": {
+                                  "type": "integer",
+                                  "nullable": true,
+                                  "description": "Epoch milliseconds."
+                                }
                               }
                             }
                           },
                           "spend": {
                             "type": "object",
-                            "required": ["currency", "spendCents", "impressions", "clicks", "firstSpendDate", "lastSpendDate"],
+                            "required": [
+                              "currency",
+                              "spendCents",
+                              "impressions",
+                              "clicks",
+                              "firstSpendDate",
+                              "lastSpendDate"
+                            ],
                             "properties": {
-                              "currency": { "type": "string", "nullable": true, "description": "Ad account currency, or null when it is unknown or the ads spend in more than one currency." },
-                              "spendCents": { "type": "integer" },
-                              "impressions": { "type": "integer" },
-                              "clicks": { "type": "integer" },
-                              "firstSpendDate": { "type": "string", "format": "date", "nullable": true, "description": "First day with spend or impressions." },
-                              "lastSpendDate": { "type": "string", "format": "date", "nullable": true, "description": "Last day with spend or impressions." }
+                              "currency": {
+                                "type": "string",
+                                "nullable": true,
+                                "description": "Ad account currency, or null when it is unknown or the ads spend in more than one currency."
+                              },
+                              "spendCents": {
+                                "type": "integer"
+                              },
+                              "impressions": {
+                                "type": "integer"
+                              },
+                              "clicks": {
+                                "type": "integer"
+                              },
+                              "firstSpendDate": {
+                                "type": "string",
+                                "format": "date",
+                                "nullable": true,
+                                "description": "First day with spend or impressions."
+                              },
+                              "lastSpendDate": {
+                                "type": "string",
+                                "format": "date",
+                                "nullable": true,
+                                "description": "Last day with spend or impressions."
+                              }
                             }
                           },
                           "conversions": {
                             "type": "object",
                             "description": "Counts the ad platforms report. Each is null when no platform reported one.",
-                            "required": ["leads", "registrations", "installs"],
+                            "required": [
+                              "leads",
+                              "registrations",
+                              "installs"
+                            ],
                             "properties": {
-                              "leads": { "type": "integer", "nullable": true },
-                              "registrations": { "type": "integer", "nullable": true, "description": "Completed registrations. Only Meta reports them." },
-                              "installs": { "type": "integer", "nullable": true, "description": "App installs." }
+                              "leads": {
+                                "type": "integer",
+                                "nullable": true
+                              },
+                              "registrations": {
+                                "type": "integer",
+                                "nullable": true,
+                                "description": "Completed registrations. Only Meta reports them."
+                              },
+                              "installs": {
+                                "type": "integer",
+                                "nullable": true,
+                                "description": "App installs."
+                              }
                             }
                           },
-                          "creatorEarnedCents": { "type": "integer", "nullable": true, "description": "The creator's share of the ad spend so far, or null when this key cannot view creator pay." }
+                          "creatorEarnedCents": {
+                            "type": "integer",
+                            "nullable": true,
+                            "description": "The creator's share of the ad spend so far, or null when this key cannot view creator pay."
+                          }
                         }
                       }
                     },
-                    "page": { "type": "integer", "minimum": 1 },
-                    "total": { "type": "integer", "minimum": 0 },
-                    "totalPages": { "type": "integer", "minimum": 0 }
+                    "page": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "totalPages": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
                   }
                 },
                 "example": {
@@ -3252,7 +3571,11 @@
                         "firstSpendDate": "2026-12-02",
                         "lastSpendDate": "2026-12-22"
                       },
-                      "conversions": { "leads": null, "registrations": 42, "installs": 65 },
+                      "conversions": {
+                        "leads": null,
+                        "registrations": 42,
+                        "installs": 65
+                      },
                       "creatorEarnedCents": 6250
                     }
                   ],
@@ -3263,17 +3586,29 @@
               }
             }
           },
-          "400": { "description": "Invalid program ID, media ID, scope, or pagination" },
-          "401": { "description": "Missing or invalid API key" },
-          "403": { "description": "Public API access or requested agency scope is not available" },
-          "404": { "description": "Program does not exist or is not visible to this key" },
-          "429": { "description": "Request rate limit exceeded" }
+          "400": {
+            "description": "Invalid program ID, media ID, scope, or pagination"
+          },
+          "401": {
+            "description": "Missing or invalid API key"
+          },
+          "403": {
+            "description": "Public API access or requested agency scope is not available"
+          },
+          "404": {
+            "description": "Program does not exist or is not visible to this key"
+          },
+          "429": {
+            "description": "Request rate limit exceeded"
+          }
         }
       }
     },
     "/programs/{id}/coaches": {
       "get": {
-        "tags": ["Programs"],
+        "tags": [
+          "Programs"
+        ],
         "summary": "List program coaches",
         "operationId": "listProgramCoaches",
         "description": "List started, unended Coach and Campaign Manager engagements for one visible program, including staff with no assigned creators. Campaign-limited keys remain limited under either scope. No monetary amounts or rates are returned. Requires the matching Launchpoint backend deploy.",
@@ -3282,18 +3617,32 @@
             "in": "path",
             "name": "id",
             "required": true,
-            "schema": { "type": "string", "format": "uuid" }
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
           },
-          { "$ref": "#/components/parameters/ScopeParam" },
+          {
+            "$ref": "#/components/parameters/ScopeParam"
+          },
           {
             "in": "query",
             "name": "page",
-            "schema": { "type": "integer", "minimum": 1, "default": 1 }
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
           },
           {
             "in": "query",
             "name": "limit",
-            "schema": { "type": "integer", "minimum": 1, "maximum": 10, "default": 10 }
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10,
+              "default": 10
+            }
           }
         ],
         "responses": {
@@ -3303,26 +3652,72 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "required": ["data", "page", "total", "totalPages"],
+                  "required": [
+                    "data",
+                    "page",
+                    "total",
+                    "totalPages"
+                  ],
                   "properties": {
                     "data": {
                       "type": "array",
                       "items": {
                         "type": "object",
-                        "required": ["id", "name", "roleTitle", "payStructure", "nextPayStructure", "estimatedActiveCreatorUnits"],
+                        "required": [
+                          "id",
+                          "name",
+                          "roleTitle",
+                          "payStructure",
+                          "nextPayStructure",
+                          "estimatedActiveCreatorUnits"
+                        ],
                         "properties": {
-                          "id": { "type": "string", "description": "Opaque coach creator ID scoped to the requesting workspace." },
-                          "name": { "type": "string", "description": "Coach display name, or Unknown creator when no name is available." },
-                          "roleTitle": { "type": "string", "enum": ["coach", "campaign_manager"] },
-                          "payStructure": { "type": "string", "enum": ["flat", "incentive", "acu"], "description": "Current pay structure type. Incentive is based on pod views." },
+                          "id": {
+                            "type": "string",
+                            "description": "Opaque coach creator ID scoped to the requesting workspace."
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "Coach display name, or Unknown creator when no name is available."
+                          },
+                          "roleTitle": {
+                            "type": "string",
+                            "enum": [
+                              "coach",
+                              "campaign_manager"
+                            ]
+                          },
+                          "payStructure": {
+                            "type": "string",
+                            "enum": [
+                              "flat",
+                              "incentive",
+                              "acu"
+                            ],
+                            "description": "Current pay structure type. Incentive is based on pod views."
+                          },
                           "nextPayStructure": {
                             "type": "object",
                             "nullable": true,
                             "description": "The next scheduled pay structure change, or null if none is scheduled.",
-                            "required": ["type", "startsAt"],
+                            "required": [
+                              "type",
+                              "startsAt"
+                            ],
                             "properties": {
-                              "type": { "type": "string", "enum": ["flat", "incentive", "acu"] },
-                              "startsAt": { "type": "string", "format": "date-time", "description": "ISO 8601 effective time." }
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "flat",
+                                  "incentive",
+                                  "acu"
+                                ]
+                              },
+                              "startsAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "description": "ISO 8601 effective time."
+                              }
                             }
                           },
                           "estimatedActiveCreatorUnits": {
@@ -3334,9 +3729,18 @@
                         }
                       }
                     },
-                    "page": { "type": "integer", "minimum": 1 },
-                    "total": { "type": "integer", "minimum": 0 },
-                    "totalPages": { "type": "integer", "minimum": 0 }
+                    "page": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "totalPages": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
                   }
                 },
                 "example": {
@@ -3354,7 +3758,10 @@
                       "name": "Jordan Rivera",
                       "roleTitle": "campaign_manager",
                       "payStructure": "acu",
-                      "nextPayStructure": { "type": "incentive", "startsAt": "2027-01-01T00:00:00.000Z" },
+                      "nextPayStructure": {
+                        "type": "incentive",
+                        "startsAt": "2027-01-01T00:00:00.000Z"
+                      },
                       "estimatedActiveCreatorUnits": 7.5
                     }
                   ],
@@ -3365,11 +3772,21 @@
               }
             }
           },
-          "400": { "description": "Invalid program ID, scope, or pagination" },
-          "401": { "description": "Missing or invalid API key" },
-          "403": { "description": "Public API access or requested agency scope is not available" },
-          "404": { "description": "Program does not exist or is not visible to this key" },
-          "429": { "description": "Request rate limit exceeded" }
+          "400": {
+            "description": "Invalid program ID, scope, or pagination"
+          },
+          "401": {
+            "description": "Missing or invalid API key"
+          },
+          "403": {
+            "description": "Public API access or requested agency scope is not available"
+          },
+          "404": {
+            "description": "Program does not exist or is not visible to this key"
+          },
+          "429": {
+            "description": "Request rate limit exceeded"
+          }
         }
       }
     },
@@ -3595,8 +4012,14 @@
                             "nullable": true,
                             "description": "Rejection of the published post, or null if not rejected. For rejected submissions that never published, use GET /media?status=rejected.",
                             "properties": {
-                              "rejectedAt": { "type": "integer", "format": "int64" },
-                              "reason": { "type": "string", "nullable": true }
+                              "rejectedAt": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "reason": {
+                                "type": "string",
+                                "nullable": true
+                              }
                             }
                           },
                           "adCode": {
@@ -3774,8 +4197,14 @@
                           "type": "object",
                           "nullable": true,
                           "properties": {
-                            "rejectedAt": { "type": "integer", "format": "int64" },
-                            "reason": { "type": "string", "nullable": true }
+                            "rejectedAt": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "reason": {
+                              "type": "string",
+                              "nullable": true
+                            }
                           }
                         },
                         "platform": {
@@ -6893,7 +7322,7 @@
           "Programs"
         ],
         "summary": "Create a program invite link",
-        "description": "Create a shareable invite link for a program.\n\nCreators can join the program directly through this link.\n\nPass `externalRef` to tag the link with your own reference for the creator who joins with it, such as your user id. `GET /creators` then returns it as `campaigns[].externalRef`, and `GET /applications` as `externalRef`. Only the workspace that created the invite link reads its ref, in either `scope`. Every other API key gets `null`. A creator who joined some other way has `null`.\n\nUse `maxUses: 1` to make one link per person, so a forwarded link cannot attach a second creator to the same ref. A creator who already joined keeps the ref of the link that brought them in; opening a later link does not change it. Deleting the link in the dashboard removes its ref from the creators who joined through it.\n",
+        "description": "Create a shareable invite link for a program. Creators can join directly through this link, skipping the approval queue.\n\nPass `startStepId` to place joiners on a specific group (step) and optional `pay` (or `startPayscaleId`) to give joiners a custom starting pay amount without creating an extra step.\n\nPass `externalRef` to tag the link with your own reference for the creator who joins with it, such as your user id. `GET /creators` then returns it as `campaigns[].externalRef`, and `GET /applications` as `externalRef`. Only the workspace that created the invite link reads its ref, in either `scope`. Every other API key gets `null`.\n\nUse `maxUses: 1` to make one link per person, so a forwarded link cannot attach a second creator to the same ref. A creator who already joined keeps the ref of the link that brought them in; opening a later link does not change it. Deleting the link in the dashboard removes its ref from the creators who joined through it.\n",
         "parameters": [
           {
             "$ref": "#/components/parameters/ScopeParam"
@@ -6933,6 +7362,21 @@
                     "maxLength": 255,
                     "description": "Your own reference for the creator who joins with this link, such as your user id. Trimmed; 1 to 255 characters after trimming. Empty, longer than 255 characters, or not a string returns `400`.",
                     "example": "user_8f3a2c"
+                  },
+                  "startStepId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "nullable": true,
+                    "description": "Optional starting group (step) id. Omit or pass `null` for the program's first group."
+                  },
+                  "startPayscaleId": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "Optional starting pay entry id from `GET /programs/{id}/pay-structures` to attach custom starting pay without creating a step. Cannot be combined with `pay`."
+                  },
+                  "pay": {
+                    "$ref": "#/components/schemas/DirectCreatorPayInput",
+                    "description": "Optional direct starting pay amount/config for this invite without creating a step or pay entry first. Canvas programs only. Cannot be combined with `startPayscaleId`."
                   }
                 }
               }
@@ -6977,6 +7421,22 @@
                     },
                     "programName": {
                       "type": "string"
+                    },
+                    "startStepId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "nullable": true,
+                      "description": "Starting group (step) id attached to the invite, or `null` for the first group."
+                    },
+                    "startPayscaleId": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "Starting pay entry id attached to the invite, or `null` when joiners inherit their starting group's pay."
+                    },
+                    "payLabel": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "Summary label for custom invite pay, or `null` when following the group or when creator pay is hidden."
                     }
                   }
                 }
@@ -8079,10 +8539,21 @@
                                 },
                                 "warmup": {
                                   "type": "object",
-                                  "required": ["submitted", "submittedAt"],
+                                  "required": [
+                                    "submitted",
+                                    "submittedAt"
+                                  ],
                                   "properties": {
-                                    "submitted": { "type": "boolean", "description": "True if at least one warm-up video proof was submitted for this program." },
-                                    "submittedAt": { "type": "integer", "format": "int64", "nullable": true, "description": "First warm-up proof submission time in Unix milliseconds." }
+                                    "submitted": {
+                                      "type": "boolean",
+                                      "description": "True if at least one warm-up video proof was submitted for this program."
+                                    },
+                                    "submittedAt": {
+                                      "type": "integer",
+                                      "format": "int64",
+                                      "nullable": true,
+                                      "description": "First warm-up proof submission time in Unix milliseconds."
+                                    }
                                   }
                                 },
                                 "discordChannelId": {
@@ -8365,14 +8836,14 @@
           "401": {
             "description": "Unauthorized - API key is invalid"
           },
-          "429": {
-            "description": "Request rate limit exceeded"
-          },
           "403": {
             "description": "The API key is limited to one campaign. Collections belong to the workspace."
           },
           "409": {
             "description": "Your workspace already has a collection with this name"
+          },
+          "429": {
+            "description": "Request rate limit exceeded"
           }
         }
       }
@@ -8445,9 +8916,6 @@
           "401": {
             "description": "Unauthorized - API key is invalid"
           },
-          "429": {
-            "description": "Request rate limit exceeded"
-          },
           "403": {
             "description": "The API key is limited to one campaign. Collections belong to the workspace."
           },
@@ -8456,6 +8924,9 @@
           },
           "409": {
             "description": "Your workspace already has a collection with this name"
+          },
+          "429": {
+            "description": "Request rate limit exceeded"
           }
         }
       },
@@ -8496,14 +8967,14 @@
           "401": {
             "description": "Unauthorized - API key is invalid"
           },
-          "429": {
-            "description": "Request rate limit exceeded"
-          },
           "403": {
             "description": "The API key is limited to one campaign. Collections belong to the workspace."
           },
           "404": {
             "description": "Collection not found, or this API key cannot change it"
+          },
+          "429": {
+            "description": "Request rate limit exceeded"
           }
         }
       }
@@ -8575,14 +9046,14 @@
           "401": {
             "description": "Unauthorized - API key is invalid"
           },
-          "429": {
-            "description": "Request rate limit exceeded"
-          },
           "403": {
             "description": "The API key is limited to one campaign, or an agency key named a creator who is neither linked to the agency nor on a campaign it can see"
           },
           "404": {
             "description": "Collection not found, or this API key cannot change it"
+          },
+          "429": {
+            "description": "Request rate limit exceeded"
           }
         }
       },
@@ -8642,14 +9113,14 @@
           "401": {
             "description": "Unauthorized - API key is invalid"
           },
-          "429": {
-            "description": "Request rate limit exceeded"
-          },
           "403": {
             "description": "The API key is limited to one campaign. Collections belong to the workspace."
           },
           "404": {
             "description": "Collection not found, or this API key cannot change it"
+          },
+          "429": {
+            "description": "Request rate limit exceeded"
           }
         }
       }
@@ -8741,24 +9212,6 @@
           }
         ],
         "responses": {
-          "403": {
-            "description": "The workspace cannot access the requested all pool.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "string"
-                    }
-                  }
-                },
-                "example": {
-                  "error": "All applicants is not available for this workspace"
-                }
-              }
-            }
-          },
           "200": {
             "description": "Applications returned successfully",
             "content": {
@@ -8853,6 +9306,24 @@
                       "type": "integer"
                     }
                   }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The workspace cannot access the requested all pool.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "error": "All applicants is not available for this workspace"
                 }
               }
             }
@@ -9624,11 +10095,11 @@
           "404": {
             "description": "Program not found, or the creator is not approved in the program"
           },
-          "502": {
-            "description": "The message reached no channel. The body includes a `code`; try again."
-          },
           "409": {
             "description": "`code: proofs_waiting`: a proof waits for your decision; nothing was sent"
+          },
+          "502": {
+            "description": "The message reached no channel. The body includes a `code`; try again."
           }
         }
       }
@@ -10449,7 +10920,7 @@
           "Programs"
         ],
         "summary": "List program pay structures",
-        "description": "List every payscale on a Canvas program, with the ids that the two pay-structure changes accept, and the program's trial rule.",
+        "description": "List every pay entry (pay for one creator or a group) on a Canvas program, with the ids accepted by creator and post pay changes, plus the program's automatic trial rule. `trial` is derived strictly from the program's live trial group (step) promote rule, never from stale payscale copies.",
         "parameters": [
           {
             "$ref": "#/components/parameters/ScopeParam"
@@ -10477,7 +10948,7 @@
                     },
                     "trial": {
                       "nullable": true,
-                      "description": "The trial a creator who starts on the trial payscale runs now. `null` when no payscale is the trial, or when the brand ends the trial by hand.",
+                      "description": "The automatic trial rule derived strictly from the program's live trial group (step) promote rule. `null` when no group has an automatic promote rule.",
                       "allOf": [
                         {
                           "$ref": "#/components/schemas/TrialRule"
@@ -10547,8 +11018,8 @@
         "tags": [
           "Programs"
         ],
-        "summary": "Change a creator pay structure",
-        "description": "Move a creator onto another payscale on a Canvas program, as the dashboard pay picker does. Only videos the creator submits after the move use the new payscale, unless `applyToPastVideos` is true. Any move off the trial payscale ends the trial; `graduate` also records that the creator passed it. A creator who signed the program contract is asked to sign the new pay terms again.\n\n`applyToPastVideos` re-prices every unpaid video the creator submitted on the program, in a background run that cannot be cancelled. The run can add money to the creator's wallet, and that money is not taken back.",
+        "summary": "Change a creator's pay",
+        "description": "Set pay for one creator on a Canvas program using either an existing `payscaleId` (`null` for Default) or a direct `pay` amount/config — no step or named pay entry needs to be created first.\n\nSending only pay (`move: \"assign\"`, the default) changes ONLY pay and leaves the creator's group, trial, Discord, and coach untouched, while returning `suggestions` when another group on the program already uses that amount. Pass `targetStepId` and `ticks` (or `move: \"graduate\"`) to also accept suggested group, trial, Discord, or coach changes. Call `POST /programs/{id}/creators/{creatorId}/pay-structure/preview` first and pass its `planState` to guard against concurrent edits.\n\nOnly videos submitted after the change use the new pay unless `applyToPastVideos` is true. A creator who signed the program contract is asked to sign again only when their effective pay actually changes. `applyToPastVideos` starts a background re-price run that cannot be cancelled and cannot be combined with `move: \"graduate\"` or direct `pay`.",
         "parameters": [
           {
             "$ref": "#/components/parameters/ScopeParam"
@@ -10578,14 +11049,15 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "payscaleId"
-                ],
                 "properties": {
                   "payscaleId": {
                     "type": "string",
                     "nullable": true,
-                    "description": "A payscale id from `GET /programs/{id}/pay-structures`, or `null` for Default. Not the trial payscale."
+                    "description": "A pay entry id from `GET /programs/{id}/pay-structures`, or `null` for Default. Omit when passing `pay`."
+                  },
+                  "pay": {
+                    "$ref": "#/components/schemas/DirectCreatorPayInput",
+                    "description": "Direct pay amount/config for this creator without creating a step or named pay entry first. Omit when passing `payscaleId`."
                   },
                   "move": {
                     "type": "string",
@@ -10594,12 +11066,33 @@
                       "graduate"
                     ],
                     "default": "assign",
-                    "description": "`graduate` takes a creator off the trial payscale and records that they passed it."
+                    "description": "`assign` (default) changes only pay and returns matching group `suggestions`; `graduate` also joins the one matching non-trial group (ending Trial and syncing Discord)."
                   },
                   "applyToPastVideos": {
                     "type": "boolean",
                     "default": false,
-                    "description": "Also re-price the creator's submitted, unpaid videos. Cannot be combined with `graduate`."
+                    "description": "Also re-price the creator's submitted, unpaid videos. Cannot be combined with `graduate` or direct `pay`."
+                  },
+                  "targetStepId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "description": "Optional matching group id from `suggestions` to join alongside this pay change."
+                  },
+                  "ticks": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "join",
+                        "discord",
+                        "coach"
+                      ]
+                    },
+                    "description": "Accepted companion changes (`join`, `discord`, `coach`) for `targetStepId`."
+                  },
+                  "planState": {
+                    "type": "string",
+                    "description": "The `planState` token returned by preview. Fails with `409` if the creator or program groups changed since preview."
                   }
                 }
               }
@@ -10608,7 +11101,7 @@
         },
         "responses": {
           "200": {
-            "description": "The creator was moved",
+            "description": "Creator pay updated",
             "content": {
               "application/json": {
                 "schema": {
@@ -10628,6 +11121,13 @@
                       "type": "string",
                       "nullable": true,
                       "description": "The background re-price run, when `applyToPastVideos` is true."
+                    },
+                    "suggestions": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/DealSuggestion"
+                      },
+                      "description": "Groups on the program that already pay the new amount, returned when the creator stayed in their current group."
                     }
                   }
                 }
@@ -11170,7 +11670,7 @@
           "Programs"
         ],
         "summary": "Update a creator step",
-        "description": "Change a creator's step, pay, or coach on a Canvas program, as the dashboard does. Call `POST .../step/preview` with the same intent first, then send its `version` and the keys to skip. Every other proposed change is written. Discord and the creator's notice follow in a background run.\n\nA move to the trial step starts a new trial. Send `trialEndsAt` to set the day it ends; the trial then ends on that date, not on the program's day or video limit.",
+        "description": "Apply a group (step), pay, coach, or trial-end change to a creator on a Canvas program. Run `POST /programs/{id}/creators/{creatorId}/step/preview` first and pass its `version` and `planState`.\n\n**Changelog note:** Moving a creator to another group (`kind: \"step\"`) preserves their personal pay by default unless `useStepPay: true` is passed. Changing pay alone (`kind: \"pay\"`) changes only pay and returns `suggestions` for matching groups; pass `targetStepId` and `ticks` only to accept companion changes (joining the group / ending Trial, Discord, coach).",
         "parameters": [
           {
             "$ref": "#/components/parameters/ScopeParam"
@@ -11223,15 +11723,19 @@
                           },
                           "stepId": {
                             "type": "string",
-                            "description": "A step id from `GET .../step`."
+                            "format": "uuid"
+                          },
+                          "useStepPay": {
+                            "type": "boolean",
+                            "default": false,
+                            "description": "Default `false`: moving a creator to another group preserves their existing personal pay. Pass `true` to replace their personal pay with the target group's pay."
                           }
                         }
                       },
                       {
                         "type": "object",
                         "required": [
-                          "kind",
-                          "payscaleId"
+                          "kind"
                         ],
                         "properties": {
                           "kind": {
@@ -11243,7 +11747,28 @@
                           "payscaleId": {
                             "type": "string",
                             "nullable": true,
-                            "description": "A payscale id from `GET /programs/{id}/pay-structures`, or `null` for Default."
+                            "description": "A pay entry id from `GET /programs/{id}/pay-structures`, or `null` for Default. Omit when passing `pay`."
+                          },
+                          "pay": {
+                            "$ref": "#/components/schemas/DirectCreatorPayInput",
+                            "description": "Direct pay amount/config for one creator without creating a step or named pay entry first. Omit when passing `payscaleId`."
+                          },
+                          "targetStepId": {
+                            "type": "string",
+                            "format": "uuid",
+                            "description": "Optional matching group id from `suggestions` to join alongside this pay change."
+                          },
+                          "ticks": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "join",
+                                "discord",
+                                "coach"
+                              ]
+                            },
+                            "description": "Accepted companion changes (`join`, `discord`, `coach`) for `targetStepId`."
                           }
                         }
                       },
@@ -11264,6 +11789,26 @@
                             "type": "string",
                             "nullable": true,
                             "description": "A coach's creator id from `GET /creators`, or `null` for no coach."
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "kind",
+                          "endsAt"
+                        ],
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "trial_end"
+                            ]
+                          },
+                          "endsAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "description": "New end time for the creator's running trial (ISO-8601 with `Z` or offset, in the future, at most 366 days ahead)."
                           }
                         }
                       }
@@ -11293,12 +11838,16 @@
                   "applyToPastVideos": {
                     "type": "boolean",
                     "default": false,
-                    "description": "Also re-price every unpaid video the creator submitted on the program, in a background run that cannot be cancelled. The run can add money to the creator's wallet, and that money is not taken back."
+                    "description": "Also re-price every unpaid video the creator submitted on the program, in a background run that cannot be cancelled. The run can add money to the creator's wallet, and that money is not taken back. Cannot be combined with direct `pay`."
                   },
                   "trialEndsAt": {
                     "type": "string",
                     "format": "date-time",
                     "description": "When the change starts a trial: the moment the trial ends. ISO-8601 with `Z` or a UTC offset, for example `2026-12-05T23:59:59-05:00`. It must be in the future and at most 366 days ahead. The trial then ends at this moment, not on the program's day or video limit. Leave it out to keep the program's limit."
+                  },
+                  "planState": {
+                    "type": "string",
+                    "description": "The `planState` token from the preview. Fails with `409` if the creator or any program group changed since preview."
                   }
                 }
               },
@@ -11336,6 +11885,18 @@
                       "type": "string",
                       "nullable": true,
                       "description": "The background re-price run, when `applyToPastVideos` is true."
+                    },
+                    "suggestions": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/DealSuggestion"
+                      },
+                      "description": "Matching groups not joined during a pay-only edit."
+                    },
+                    "keptOwnPayLabel": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "Label of personal pay preserved during a group move, or `null`."
                     }
                   }
                 }
@@ -11352,7 +11913,7 @@
             "description": "No program, step, or approved creator was found"
           },
           "409": {
-            "description": "The creator changed after the `version` you sent"
+            "description": "The creator or program groups changed after the `version` / `planState` you sent"
           }
         }
       }
@@ -11363,7 +11924,7 @@
           "Programs"
         ],
         "summary": "Preview a creator step update",
-        "description": "Every change that follows from one intent, with the same checks and refusals as the update. Changes nothing.",
+        "description": "Preview updating a creator's group (step), pay, coach, or trial end on a Canvas program without writing anything.\n\n**Behavior note:** Moving a creator to another group (`kind: \"step\"`) now preserves existing personal pay by default unless `useStepPay: true` is passed. Changing pay alone (`kind: \"pay\"`) changes only pay and returns `suggestions` when another group already uses that amount; pass `targetStepId` and `ticks` to preview accepting companion changes (ending Trial, Discord, coach).",
         "parameters": [
           {
             "$ref": "#/components/parameters/ScopeParam"
@@ -11416,15 +11977,19 @@
                           },
                           "stepId": {
                             "type": "string",
-                            "description": "A step id from `GET .../step`."
+                            "format": "uuid"
+                          },
+                          "useStepPay": {
+                            "type": "boolean",
+                            "default": false,
+                            "description": "Default `false`: moving a creator to another group preserves their existing personal pay. Pass `true` to replace their personal pay with the target group's pay."
                           }
                         }
                       },
                       {
                         "type": "object",
                         "required": [
-                          "kind",
-                          "payscaleId"
+                          "kind"
                         ],
                         "properties": {
                           "kind": {
@@ -11436,7 +12001,28 @@
                           "payscaleId": {
                             "type": "string",
                             "nullable": true,
-                            "description": "A payscale id from `GET /programs/{id}/pay-structures`, or `null` for Default."
+                            "description": "A pay entry id from `GET /programs/{id}/pay-structures`, or `null` for Default. Omit when passing `pay`."
+                          },
+                          "pay": {
+                            "$ref": "#/components/schemas/DirectCreatorPayInput",
+                            "description": "Direct pay amount/config for one creator without creating a step or named pay entry first. Omit when passing `payscaleId`."
+                          },
+                          "targetStepId": {
+                            "type": "string",
+                            "format": "uuid",
+                            "description": "Optional matching group id from `suggestions` to join alongside this pay change."
+                          },
+                          "ticks": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "join",
+                                "discord",
+                                "coach"
+                              ]
+                            },
+                            "description": "Accepted companion changes (`join`, `discord`, `coach`) for `targetStepId`."
                           }
                         }
                       },
@@ -11457,6 +12043,26 @@
                             "type": "string",
                             "nullable": true,
                             "description": "A coach's creator id from `GET /creators`, or `null` for no coach."
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "kind",
+                          "endsAt"
+                        ],
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "trial_end"
+                            ]
+                          },
+                          "endsAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "description": "New end time for the creator's running trial (ISO-8601 with `Z` or offset, in the future, at most 366 days ahead)."
                           }
                         }
                       }
@@ -11543,6 +12149,26 @@
                           "type": "integer"
                         }
                       }
+                    },
+                    "planState": {
+                      "type": "string",
+                      "description": "Opaque concurrency token covering both the creator and the program's groups. Send it back to `POST /programs/{id}/creators/{creatorId}/step`."
+                    },
+                    "isPayCut": {
+                      "type": "boolean",
+                      "description": "True when the proposed pay is lower or incomparable with the creator's current pay."
+                    },
+                    "keptOwnPayLabel": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "Label of the creator's personal pay that was preserved during a group move, or `null`."
+                    },
+                    "suggestions": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/DealSuggestion"
+                      },
+                      "description": "Other groups on the program that already use the requested pay amount."
                     }
                   }
                 }
@@ -11551,6 +12177,195 @@
           },
           "400": {
             "description": "The request is invalid, or a refusal: a payscale or coach not on the program, a skip of the intent's own change, `trial_end_not_applicable` (`trialEndsAt` on a change that starts no trial, or that skips `trial`), or `invalid_trial_end` (`trialEndsAt` not in the future, or more than 366 days ahead). The body has `error` and, for the trial end refusals, `code`."
+          },
+          "403": {
+            "description": "This key cannot change the program"
+          },
+          "404": {
+            "description": "No program, step, or approved creator was found"
+          }
+        }
+      }
+    },
+    "/programs/{id}/creators/{creatorId}/pay-structure/preview": {
+      "post": {
+        "tags": [
+          "Programs"
+        ],
+        "summary": "Preview a creator pay change",
+        "description": "Run every check for `PUT /programs/{id}/creators/{creatorId}/pay-structure` without writing anything. Returns `planState`, `isPayCut`, `suggestions` (other groups that already pay the requested amount and what joining would change), `assignmentChanges`, `endsTrial`, `requestsContractResign`, and (when `applyToPastVideos` is true) per-video re-price previews.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ScopeParam"
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID of the program"
+          },
+          {
+            "in": "path",
+            "name": "creatorId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Creator id from `GET /creators`"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "payscaleId": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "A pay entry id from `GET /programs/{id}/pay-structures`, or `null` for Default. Omit when passing `pay`."
+                  },
+                  "pay": {
+                    "$ref": "#/components/schemas/DirectCreatorPayInput",
+                    "description": "Direct pay amount/config for this creator without creating a step or named pay entry first. Omit when passing `payscaleId`."
+                  },
+                  "move": {
+                    "type": "string",
+                    "enum": [
+                      "assign",
+                      "graduate"
+                    ],
+                    "default": "assign",
+                    "description": "`assign` (default) changes only pay and returns matching group `suggestions`; `graduate` also joins the one matching non-trial group (ending Trial and syncing Discord)."
+                  },
+                  "applyToPastVideos": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Also re-price the creator's submitted, unpaid videos. Cannot be combined with `graduate` or direct `pay`."
+                  },
+                  "targetStepId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "description": "Optional matching group id from `suggestions` to join alongside this pay change."
+                  },
+                  "ticks": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "join",
+                        "discord",
+                        "coach"
+                      ]
+                    },
+                    "description": "Accepted companion changes (`join`, `discord`, `coach`) for `targetStepId`."
+                  },
+                  "planState": {
+                    "type": "string",
+                    "description": "The `planState` token returned by preview. Fails with `409` if the creator or program groups changed since preview."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Preview of the creator pay change",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "programId": {
+                      "type": "string"
+                    },
+                    "programName": {
+                      "type": "string"
+                    },
+                    "creatorId": {
+                      "type": "string"
+                    },
+                    "payscaleId": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "move": {
+                      "type": "string",
+                      "enum": [
+                        "assign",
+                        "graduate"
+                      ]
+                    },
+                    "applyToPastVideos": {
+                      "type": "boolean"
+                    },
+                    "assignmentChanges": {
+                      "type": "boolean"
+                    },
+                    "endsTrial": {
+                      "type": "boolean"
+                    },
+                    "requestsContractResign": {
+                      "type": "boolean"
+                    },
+                    "isPayCut": {
+                      "type": "boolean",
+                      "description": "True when the change lowers or makes the creator's pay incomparable with their current pay."
+                    },
+                    "planState": {
+                      "type": "string",
+                      "description": "Opaque concurrency token to pass back to `PUT /programs/{id}/creators/{creatorId}/pay-structure`."
+                    },
+                    "suggestions": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/DealSuggestion"
+                      }
+                    },
+                    "warnings": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "videos": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "summary": {
+                      "type": "object",
+                      "properties": {
+                        "videos": {
+                          "type": "integer"
+                        },
+                        "willChange": {
+                          "type": "integer"
+                        },
+                        "willRelabel": {
+                          "type": "integer"
+                        },
+                        "skipped": {
+                          "type": "integer"
+                        },
+                        "needsRescreen": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The program is not a Canvas program, or the request is invalid"
           },
           "403": {
             "description": "This key cannot change the program"

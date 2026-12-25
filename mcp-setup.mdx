@@ -149,9 +149,12 @@ Tool inputs use snake_case names for the REST parameters, such as `program_id` f
 | `list_pending_payouts` | Money owed to creators that is not paid yet |
 | `get_payout_stats` | Available money, money owed, deposits, and money paid out |
 | `get_program_spend` | What each program cost you: delivery spend and ad royalty fees, one row for each program. Dates select the days the delivery occurred |
-| `list_pay_structures` | Creator pay terms, CPM or CPC limits, and Canvas payscales |
-| `get_creator_step` | One creator's step on a Canvas program: step, pay, coach, trial (with `endsAt`), and the program's steps, plus the `version` an update sends back |
-| `preview_creator_step_update` | Every change a step, pay, or coach pick would make, with the same checks as the update. `startsTrial` says whether the update can take `trial_ends_at`. Changes nothing |
+| `list_pay_structures` | Creator pay terms, CPM or CPC limits, and Canvas pay entries |
+| `list_program_pay_structures` | Every pay entry (for one creator or a group) on one Canvas program, plus the automatic `trial` rule derived strictly from the program's live trial group |
+| `list_program_invites` | Shareable campaign invite links with limits, signups, expiry, `startStepId`, `startPayscaleId`, `payLabel` (custom starting pay), and referral rewards |
+| `get_creator_step` | One creator's group (step), pay, coach, trial (with `endsAt`), and the program's groups, plus the `version` an update sends back |
+| `preview_creator_step_update` | Every change a group (`step`), `pay` (existing entry or direct amount), `coach`, or `trial_end` pick would make, plus `planState`, `isPayCut`, `keptOwnPayLabel`, and matching-group `suggestions`. Changes nothing |
+| `preview_creator_pay_structure_change` | Preview setting pay for one creator (by `payscale_id` or direct `pay` amount) without creating a step or pay entry; returns `planState`, `isPayCut`, `suggestions`, and optional past-video re-price counts. Changes nothing |
 | `preview_creator_removal` | Who `remove_creator` would remove: the creator and program names, the creator's handles on the program, other approved creators with the same name, and which payment choice is allowed. Changes nothing |
 | `list_contracts` | Visible creator contracts |
 | `list_creator_conversations` | Creator conversations for one visible program |
@@ -165,14 +168,15 @@ Each write is a real action. Repeating a decision that a proof or media item alr
 
 | Tool | What it does |
 | --- | --- |
-| `create_program_invite` | Creates a shareable invite link for a program. Needs `expires_in_days` (1 to 90) and `max_uses`. Optional `external_ref` tags the link with your own reference for the creator who joins with it. Creators who join with the link skip the approval queue. Each call creates another link |
+| `create_program_invite` | Creates a shareable invite link for a program. Needs `expires_in_days` (1 to 90) and `max_uses`. Optional `external_ref` tags joiners with your own reference, and optional `start_step_id` plus `pay` (or `start_payscale_id`) set a starting group and custom pay amount without creating a step. Creators who join with the link skip the approval queue. Each call creates another link |
 | `send_creator_message` | Sends and stores a workspace message, then notifies the creator |
 | `send_onboarding_feedback` | Sends a creator onboarding feedback in the app, by push, and in Discord. Returns `409 proofs_waiting` while a proof waits |
 | `approve_onboarding_proof` | Marks the requirement met, or the account warmed up |
 | `reject_onboarding_proof` | Rejects a proof with a message; the creator can send a new one |
 | `approve_media` | Approves media for posting. Brand keys only |
 | `reject_media` | Rejects media with preset reasons, a custom message, or both; the creator gets a notification and can send a new revision |
-| `update_creator_step` | Moves a creator to a step, or changes their pay or coach, as the dashboard does. A move to the trial step starts a new trial; `trial_ends_at` sets the day it ends |
+| `update_creator_step` | Moves a creator to a group (step), sets their pay (by `payscale_id` or direct `pay` amount), changes their coach, or updates a running trial end. Moving groups preserves personal pay by default unless `use_step_pay: true` is passed. Changing pay alone changes only pay and returns matching-group `suggestions`; pass `target_step_id` and `ticks` only after confirming companion changes |
+| `change_creator_pay_structure` | Sets pay for one creator on a Canvas program by `payscale_id` or direct `pay` amount without creating a step or pay entry. Sending only pay changes only pay and returns matching-group `suggestions`; pass `target_step_id` and `ticks` (or `move: "graduate"`) to accept companion changes |
 | `remove_creator` | Removes an approved creator from a program, as the dashboard's Remove does. Needs a reason, a payment choice, and the names from `preview_creator_removal`. Money already paid is never taken back |
 | `submit_feedback` | Sends the Launchpoint team a problem with the API and the fix you propose. At most 5 per API key each hour |
 | `exclude_post` | Excludes a Canvas post, and every post with the same `crossPostGroupId`, from earnings. Without `message` the creator is not told. Run `preview_post_exclusion` first to see what would change |
@@ -243,7 +247,11 @@ To match each creator to a user in your own system, pass `external_ref` to `crea
 
 Use `max_uses: 1` to make one link per person, so a forwarded link cannot attach a second creator to the same ref. A creator who already joined keeps the ref of the link that brought them in; opening a later link does not change it. Deleting the link in the dashboard removes its ref from the creators who joined through it.
 
-To set when a trial ends, run `preview_creator_step_update` with a step intent for the trial step and `trial_ends_at`, then `update_creator_step` with the same input and the preview's `version`. `trial_ends_at` is an ISO-8601 moment with `Z` or a UTC offset, at most 366 days ahead. The trial then ends at that moment, not on the program's day or video limit. A change that starts no trial returns `400 trial_end_not_applicable`; a moment that is not in the future, or is too far ahead, returns `400 invalid_trial_end`.
+To set when a trial ends, run `preview_creator_step_update` with a step intent for the trial step and `trial_ends_at`, then `update_creator_step` with the same input and the preview's `version` and `plan_state`. `trial_ends_at` is an ISO-8601 moment with `Z` or a UTC offset, at most 366 days ahead. The trial then ends at that moment, not on the program's day or video limit. A change that starts no trial returns `400 trial_end_not_applicable`; a moment that is not in the future, or is too far ahead, returns `400 invalid_trial_end`.
+
+<Note>
+  **Personal pay and matching-group suggestions:** Moving a creator to another group via `update_creator_step` (or `POST /programs/{id}/creators/{creatorId}/step`) now preserves their existing personal pay by default unless you pass `use_step_pay: true` (`useStepPay: true` in REST). Changing a creator's pay by amount (`pay`) or `payscale_id` changes only pay — it never silently ends a trial or swaps Discord roles — and returns `suggestions` whenever another group already pays that amount. Confirm with the user before passing `target_step_id` and `ticks` (`["join", "discord", "coach"]`) to accept companion changes.
+</Note>
 
 ```json
 {
