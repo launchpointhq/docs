@@ -145,6 +145,7 @@ Tool inputs use snake_case names for the REST parameters, such as `program_id` f
 | `list_onboarding_proofs` | Onboarding proofs on a program; pending review by default, with `reviewedBy` on decided proofs |
 | `list_media` | Media creators sent for review before posting; pending review by default |
 | `get_media` | One media item with its newest revision and status |
+| `preview_video_format_change` | Shows what moving a video to another format would do: the live cross-posts it affects, and whether creator pay recalculates or is locked. Takes `video_id` (`videoId` from `list_posts`, or a media id) and `format_id`. Shows no amounts and changes nothing |
 | `list_payouts` | Workspace payout ledger entries |
 | `list_pending_payouts` | Money owed to creators that is not paid yet |
 | `get_payout_stats` | Available money, money owed, deposits, and money paid out |
@@ -172,6 +173,7 @@ Each write is a real action. Repeating a decision that a proof or media item alr
 | `reject_onboarding_proof` | Rejects a proof with a message; the creator can send a new one |
 | `approve_media` | Approves media for posting. Brand keys only |
 | `reject_media` | Rejects media with preset reasons, a custom message, or both; the creator gets a notification and can send a new revision |
+| `change_video_format` | Moves a video and all its cross-posts to another active format of the same program. Can recalculate creator pay and credit the creator's wallet; money already credited is never taken back. Run `preview_video_format_change` first |
 | `update_creator_step` | Moves a creator to a step, or changes their pay or coach, as the dashboard does. A move to the trial step starts a new trial; `trial_ends_at` sets the day it ends |
 | `remove_creator` | Removes an approved creator from a program, as the dashboard's Remove does. Needs a reason, a payment choice, and the names from `preview_creator_removal`. Money already paid is never taken back |
 | `submit_feedback` | Sends the Launchpoint team a problem with the API and the fix you propose. At most 5 per API key each hour |
