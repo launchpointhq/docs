@@ -3618,6 +3618,20 @@
                             "type": "string",
                             "description": "Shared by platform copies of the same source video"
                           },
+                          "videoId": {
+                            "type": "string",
+                            "format": "uuid",
+                            "description": "ID of the source video. Use it to change the video's format."
+                          },
+                          "formatId": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "ID of the video's format, or of the format the creator picked while it waits for a check"
+                          },
+                          "formatName": {
+                            "type": "string",
+                            "nullable": true
+                          },
                           "title": {
                             "type": "string"
                           },
@@ -10292,6 +10306,355 @@
           },
           "409": {
             "description": "`code: media_already_reviewed`, `media_not_reviewable`, or `media_newer_revision`"
+          }
+        }
+      }
+    },
+    "/media/{id}/format": {
+      "put": {
+        "tags": [
+          "Media review"
+        ],
+        "summary": "Change a video's format",
+        "description": "Move a video to another active format of the same program, for example when a creator picked the wrong one. Every cross-post of the video moves with it.\n\nThis can recalculate creator pay. A higher price can credit the creator's wallet. Money already credited is never taken back. Preview the change first to see what happens to pay.\n\nLaunchpoint records each change with the API key that made it and the format before and after. Repeating a change is safe and returns `changed: false`.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ScopeParam"
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "ID of the video: `videoId` from `GET /posts`, or a media `id` from `GET /media`"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "formatId"
+                ],
+                "properties": {
+                  "formatId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "description": "An active format of the video's own program: the `id` of a brief in `GET /programs/{id}`, or the `formatId` of another post in the program."
+                  }
+                }
+              },
+              "example": {
+                "formatId": "c2d1e6f4-52b7-4f0a-9c3d-7e8a1b2c3d44"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The video's format after the change",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "description": "ID of the video"
+                    },
+                    "programId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "previousFormat": {
+                      "type": "object",
+                      "nullable": true,
+                      "description": "The format before the change. Null when the video had none.",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "format": {
+                      "type": "object",
+                      "description": "The format you sent",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "crossPosts": {
+                      "type": "array",
+                      "description": "Every live post of the video. The format applies to all of them.",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "platform": {
+                            "$ref": "#/components/schemas/PostPlatform"
+                          },
+                          "url": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        }
+                      }
+                    },
+                    "changed": {
+                      "type": "boolean",
+                      "description": "False when the video was already set to this format"
+                    }
+                  }
+                },
+                "example": {
+                  "id": "5b0c7c0e-3d0f-4a53-9a51-0c6a1f6f2d11",
+                  "programId": "0f3f0d1c-7a35-4d0b-8f5e-2f1f5b7a9c22",
+                  "previousFormat": {
+                    "id": "9a7e4b52-1c1d-4e8c-b1a4-6d2f0f3c8e33",
+                    "name": "Street interview"
+                  },
+                  "format": {
+                    "id": "c2d1e6f4-52b7-4f0a-9c3d-7e8a1b2c3d44",
+                    "name": "Product demo"
+                  },
+                  "crossPosts": [
+                    {
+                      "id": "1e2d3c4b-5a69-4788-8796-a5b4c3d2e1f0",
+                      "platform": "tiktok",
+                      "url": "https://www.tiktok.com/@creator/video/123"
+                    },
+                    {
+                      "id": "2f3e4d5c-6b7a-4899-97a8-b6c5d4e3f201",
+                      "platform": "instagram",
+                      "url": "https://www.instagram.com/reel/abc/"
+                    }
+                  ],
+                  "changed": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid id, or the format is not an active format of the video's program"
+          },
+          "403": {
+            "description": "The API key or the program is read-only"
+          },
+          "404": {
+            "description": "Video not found, or this API key cannot see it"
+          },
+          "409": {
+            "description": "The video has no media, so its format cannot change"
+          }
+        }
+      }
+    },
+    "/media/{id}/format/preview": {
+      "post": {
+        "tags": [
+          "Media review"
+        ],
+        "summary": "Preview a format change",
+        "description": "Send the same body as the change to see which cross-posts it affects and whether creator pay recalculates or is locked. Nothing is saved. A read-only key can call it.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ScopeParam"
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "ID of the video: `videoId` from `GET /posts`, or a media `id` from `GET /media`"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "formatId"
+                ],
+                "properties": {
+                  "formatId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "description": "An active format of the video's own program: the `id` of a brief in `GET /programs/{id}`, or the `formatId` of another post in the program."
+                  }
+                }
+              },
+              "example": {
+                "formatId": "c2d1e6f4-52b7-4f0a-9c3d-7e8a1b2c3d44"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "What the change would do",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "description": "ID of the video"
+                    },
+                    "programId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "previousFormat": {
+                      "type": "object",
+                      "nullable": true,
+                      "description": "The format before the change. Null when the video had none.",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "format": {
+                      "type": "object",
+                      "description": "The format you sent",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "crossPosts": {
+                      "type": "array",
+                      "description": "Every live post of the video. The format applies to all of them.",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "platform": {
+                            "$ref": "#/components/schemas/PostPlatform"
+                          },
+                          "url": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        }
+                      }
+                    },
+                    "willChange": {
+                      "type": "boolean",
+                      "description": "False when the video is already set to this format"
+                    },
+                    "pay": {
+                      "type": "object",
+                      "description": "What happens to creator pay, such as a format bounty. It never includes amounts.",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "not_locked_yet",
+                            "recalculates",
+                            "unchanged",
+                            "locked",
+                            "needs_content_check"
+                          ],
+                          "description": "- `not_locked_yet`: the price is not locked. It locks later, under the new format's rules.\n- `recalculates`: the locked price changes.\n- `unchanged`: the price stays the same.\n- `locked`: pay can no longer change. The format still does.\n- `needs_content_check`: a content check that runs with the change decides the price."
+                        },
+                        "lockedReason": {
+                          "type": "string",
+                          "nullable": true,
+                          "enum": [
+                            "on_invoice",
+                            "paid_off_platform",
+                            "payout_blocked",
+                            "resolves_pending",
+                            null
+                          ],
+                          "description": "Set only when `status` is `locked`.\n\n- `on_invoice`: an invoice already bills this video.\n- `paid_off_platform`: the creator was paid outside Launchpoint.\n- `payout_blocked`: the creator's payouts on this program are blocked.\n- `resolves_pending`: no pay rule sets a price for the video in the new format."
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "id": "5b0c7c0e-3d0f-4a53-9a51-0c6a1f6f2d11",
+                  "programId": "0f3f0d1c-7a35-4d0b-8f5e-2f1f5b7a9c22",
+                  "previousFormat": {
+                    "id": "9a7e4b52-1c1d-4e8c-b1a4-6d2f0f3c8e33",
+                    "name": "Street interview"
+                  },
+                  "format": {
+                    "id": "c2d1e6f4-52b7-4f0a-9c3d-7e8a1b2c3d44",
+                    "name": "Product demo"
+                  },
+                  "crossPosts": [
+                    {
+                      "id": "1e2d3c4b-5a69-4788-8796-a5b4c3d2e1f0",
+                      "platform": "tiktok",
+                      "url": "https://www.tiktok.com/@creator/video/123"
+                    },
+                    {
+                      "id": "2f3e4d5c-6b7a-4899-97a8-b6c5d4e3f201",
+                      "platform": "instagram",
+                      "url": "https://www.instagram.com/reel/abc/"
+                    }
+                  ],
+                  "willChange": true,
+                  "pay": {
+                    "status": "recalculates",
+                    "lockedReason": null
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid id, or the format is not an active format of the video's program"
+          },
+          "403": {
+            "description": "The program is read-only for this API key"
+          },
+          "404": {
+            "description": "Video not found, or this API key cannot see it"
+          },
+          "409": {
+            "description": "The video has no media, so its format cannot change"
           }
         }
       }
