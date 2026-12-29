@@ -1619,6 +1619,23 @@
               },
               {
                 "type": "object",
+                "title": "Average views per video",
+                "required": ["kind", "targetViews"],
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "average_video_views"
+                    ]
+                  },
+                  "targetViews": {
+                    "type": "integer",
+                    "description": "Minimum mean organic views per distinct video across the full trial. For cross-posted videos, use the highest view count across platforms."
+                  }
+                }
+              },
+              {
+                "type": "object",
                 "title": "Custom field",
                 "properties": {
                   "kind": {
@@ -1709,7 +1726,7 @@
                   "goalValue": {
                     "type": "number",
                     "nullable": true,
-                    "description": "The custom field value at the last check, for a `creator_field` goal; else `null`."
+                    "description": "The current custom field value for `creator_field` or mean views per video for `average_video_views`. `null` when unavailable or for a per-video views goal."
                   }
                 }
               },
